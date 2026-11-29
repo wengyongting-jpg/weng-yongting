@@ -18,9 +18,8 @@ const EVIDENCE = [
     title: "TEXT-TO-SQL",
     claim: "JOIN paths are computed by graph traversal, not guessed by the model.",
     hard: "Hard part: multi-hop paths, cycles, and unreachable fields as explicit errors.",
-    result: "BFS + topological ordering over a correlation graph; standalone repository.",
-    href: "https://github.com/wengyongting-jpg/sql-table-join",
-    cta: "VIEW REPO",
+    result: "BFS + topological ordering over a correlation graph; repository is currently private.",
+    cta: "PRIVATE REPOSITORY",
   },
   {
     kind: "CASE / 03",
@@ -50,7 +49,9 @@ function Card({ item }) {
       <p>{item.claim}</p>
       <p>{item.hard}</p>
       <p className="highlight-result">{item.result}</p>
-      <span className="text-link">{item.cta} <b>↗</b></span>
+      <span className="text-link">
+        {item.cta}{(item.href || item.to) && <b> ↗</b>}
+      </span>
     </>
   );
 
@@ -66,11 +67,14 @@ function Card({ item }) {
       </a>
     );
   }
-  return (
-    <Link to={item.to} className="highlight-card">
-      {body}
-    </Link>
-  );
+  if (item.to) {
+    return (
+      <Link to={item.to} className="highlight-card">
+        {body}
+      </Link>
+    );
+  }
+  return <div className="highlight-card">{body}</div>;
 }
 
 function HighlightCards() {
