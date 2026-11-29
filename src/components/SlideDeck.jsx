@@ -3,7 +3,7 @@
 // 原始 deck PDF 已从 public 移除，无法通过 URL 下载。
 //
 // 用法：
-//   <SlideDeck slides={["/projects/zhiyi/slides/slide-01.png", ...]} />
+//   <SlideDeck slides={["/projects/zhiyi/slides/slide-01.webp", ...]} />
 
 function SlideDeck({ slides = [] }) {
   if (!slides || slides.length === 0) return null;

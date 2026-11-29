@@ -81,7 +81,8 @@
 
 /* ===== Highlights ===== */
 .highlights {  }
-.highlight-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.highlight-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+.highlight-card .highlight-result { color:var(--ink); font-size:12px; letter-spacing:.01em; }
 .highlight-card { display:flex; flex-direction:column; padding:clamp(25px,3vw,40px); border:1px solid var(--line); background:var(--glass); text-decoration:none; color:inherit; transition:transform .25s, border-color .25s; }
 .highlight-card:hover { transform:translateY(-3px); border-color:var(--line-strong); }
 .highlight-card small { color:var(--muted); font-size:9px; letter-spacing:.15em; font-family:var(--font-technical); }

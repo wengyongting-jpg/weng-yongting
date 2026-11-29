@@ -1,38 +1,89 @@
 import { Link } from "react-router-dom";
-import { projects, research, leadership } from "../data/index.js";
 
-// Three cards: flagship project, research, leadership stat.
-// All content derived from verified profile data.
+// Four evidence cards for one method: deterministic gates, verifiable
+// evaluation, human-in-the-loop. Each card states what was built, the hard
+// part, and one checkable result.
+const EVIDENCE = [
+  {
+    kind: "CASE / 01",
+    title: "POLICY RAG",
+    claim: "Retrieval thresholds decide answer / clarify / abstain before the model speaks.",
+    hard: "Hard part: refusing when the evidence is absent, without blocking answerable cases.",
+    result: "22/22 routing, 17/17 grounding, 10/12 answers; the two failures are published.",
+    to: "/work/grounded-enterprise-policy-assistant",
+    cta: "READ CASE",
+  },
+  {
+    kind: "CASE / 02",
+    title: "TEXT-TO-SQL",
+    claim: "JOIN paths are computed by graph traversal, not guessed by the model.",
+    hard: "Hard part: multi-hop paths, cycles, and unreachable fields as explicit errors.",
+    result: "BFS + topological ordering over a correlation graph; standalone repository.",
+    href: "https://github.com/wengyongting-jpg/sql-table-join",
+    cta: "VIEW REPO",
+  },
+  {
+    kind: "CASE / 03",
+    title: "SALES AGENT",
+    claim: "Rules own scoring, state transitions and human handoff; the model only assists.",
+    hard: "Hard part: keeping customer and staff surfaces different by payload shape.",
+    result: "354 backend + 283 frontend tests (team project, attribution documented).",
+    to: "/work/salespilot",
+    cta: "READ CASE",
+  },
+  {
+    kind: "CASE / 04",
+    title: "CONSUMER GUARDRAIL",
+    claim: "Memory is only stored after the user confirms the extracted record.",
+    hard: "Hard part: four urgent symptoms must always surface a seek-care card.",
+    result: "12 unit tests over extraction and the safety layer; no model in the loop.",
+    to: "/work/period",
+    cta: "READ CASE",
+  },
+];
+
+function Card({ item }) {
+  const body = (
+    <>
+      <small>{item.kind}</small>
+      <h3>{item.title}</h3>
+      <p>{item.claim}</p>
+      <p>{item.hard}</p>
+      <p className="highlight-result">{item.result}</p>
+      <span className="text-link">{item.cta} <b>↗</b></span>
+    </>
+  );
+
+  if (item.href) {
+    return (
+      <a
+        href={item.href}
+        className="highlight-card"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {body}
+      </a>
+    );
+  }
+  return (
+    <Link to={item.to} className="highlight-card">
+      {body}
+    </Link>
+  );
+}
+
 function HighlightCards() {
-  const project = projects[0];
-  const paper = research[0];
-  const lead = leadership[0];
-
   return (
     <section className="section-wrap highlights">
       <div className="section-heading">
-        <p className="eyebrow">SELECTED HIGHLIGHTS</p>
-        <h2>IN<br /><span>FOCUS.</span></h2>
+        <p className="eyebrow">DETERMINISTIC GATES · VERIFIABLE EVALS · HUMAN IN THE LOOP</p>
+        <h2>ONE METHOD.<br /><span>FOUR PROOFS.</span></h2>
       </div>
       <div className="highlight-grid">
-        <Link to={`/work/${project.slug}`} className="highlight-card">
-          <small>PROJECT / {project.number}</small>
-          <h3>{project.name}</h3>
-          <p>{project.subtitle}</p>
-          <span className="text-link">VIEW CASE STUDY <b>↗</b></span>
-        </Link>
-        <Link to={`/thinking/${paper.slug}`} className="highlight-card">
-          <small>RESEARCH / {paper.year}</small>
-          <h3>IMMS {paper.year}</h3>
-          <p>{paper.excerpt}</p>
-          <span className="text-link">READ <b>↗</b></span>
-        </Link>
-        <div className="highlight-card">
-          <small>LEADERSHIP / {lead.year}</small>
-          <h3>{lead.role}</h3>
-          <p>{lead.org}</p>
-          <p className="highlight-stat">650+ <span>participants per event</span></p>
-        </div>
+        {EVIDENCE.map((item) => (
+          <Card item={item} key={item.title} />
+        ))}
       </div>
     </section>
   );

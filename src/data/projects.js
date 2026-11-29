@@ -116,13 +116,11 @@ export const projects = [
     status: "In Progress",
     event: "NUS-ISS Show Me Your Agents Hackathon · September 2026",
     tech: ["Agent Logic", "RAG Requirements", "Human-in-the-Loop", "AWS", "GitHub"],
-    // 已确认公开：仓库 / 演示视频 / 部署环境（管理端 + 顾客端）
+    // 已确认公开：仓库 / 演示视频（裸 HTTP 后台已下线，不再外链）
     url: "",
     links: [
       { label: "GITHUB REPOSITORY", url: "https://github.com/wengyongting-jpg/SalesPilot-main" },
       { label: "DEMO VIDEO", url: "https://youtu.be/f2Oylb9kTA8" },
-      { label: "ADMIN DASHBOARD", url: "http://47.128.144.8/admin/index.html#/inbox" },
-      { label: "CUSTOMER CHAT", url: "http://47.128.144.8/customer/index.html" },
     ],
     video: {
       type: "youtube",

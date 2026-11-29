@@ -1,9 +1,12 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import RadialLiquid from "../components/RadialLiquid.jsx";
-import ChromeObject from "../components/ChromeObject.jsx";
 import PortfolioOS from "../components/PortfolioOS.jsx";
 import HighlightCards from "../components/HighlightCards.jsx";
 import { profile } from "../data/index.js";
+
+// three.js is ~600KB and purely decorative; keep it out of the first bundle.
+const ChromeObject = lazy(() => import("../components/ChromeObject.jsx"));
 
 function Home() {
   return (
@@ -11,10 +14,11 @@ function Home() {
       <section id="top" className="hero">
         <div className="hero-copy reveal">
           <p className="eyebrow">{profile.pillars.join(" × ")}</p>
-          <h1>BUILDING<br />PRACTICAL<br /><span>AI-POWERED</span><br />SOLUTIONS.</h1>
-          <p className="hero-lede">From business problems to practical AI, data and automation systems.</p>
+          <h1>GATED<br />GENERATION.<br /><span>MEASURED</span><br />RESULTS.</h1>
+          <p className="hero-lede">AI agents that decide deterministically before a model speaks — and can prove the outcome.</p>
           <p className="intro">
-            Enterprise AI master's student. AI product design, data, automation, digital transformation.
+            Enterprise AI master's student building grounded agents with verifiable evaluation,
+            explicit guardrails and human-in-the-loop control.
           </p>
           <div className="hero-actions">
             <Link to="/work" className="button button-primary">VIEW WORK <b>↘</b></Link>
@@ -23,7 +27,9 @@ function Home() {
         </div>
         <div className="hero-art" aria-label="Interactive liquid chrome artwork">
           <RadialLiquid />
-          <ChromeObject />
+          <Suspense fallback={null}>
+            <ChromeObject />
+          </Suspense>
           <p className="art-caption">SIGNAL / 001<br />LIQUID SYSTEM</p>
         </div>
         <p className="scroll-note">SCROLL TO EXPLORE <span>↓</span></p>
