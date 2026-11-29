@@ -1019,10 +1019,18 @@ footer { display:flex; justify-content:space-between; align-items:center; paddin
 .lang-switch button.is-active { color:#f0b429; }
 .lang-switch span { color:var(--muted); opacity:.5; }
 
-.resume { --resume-accent:#f0b429; --resume-accent-dim:rgba(240,180,41,.20); padding-top:clamp(90px,11vw,150px); position:relative; isolation:isolate; }
-/* Ledger-grid motif: 5% opacity, no stock charts or coin icons. */
-.resume::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.055; background-image:linear-gradient(rgba(240,180,41,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(240,180,41,.6) 1px,transparent 1px); background-size:72px 72px; mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%); -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%); }
+.resume { --resume-accent:#f0b429; --resume-accent-dim:rgba(240,180,41,.20); padding-top:clamp(90px,11vw,150px); }
 .resume .eyebrow { color:var(--resume-accent); margin-bottom:18px; }
+.resume .section-heading { margin-bottom:40px; }
+.resume .section-heading h2 { font-size:clamp(2.6rem,5vw,4rem); }
+.resume .section-heading h2 span { background:none; color:var(--ink); -webkit-text-fill-color:var(--ink); }
+.resume .timeline-year { font-size:clamp(2.4rem,4vw,3.4rem); color:var(--resume-accent); }
+.resume .timeline-item { padding:38px 0; }
+.resume .timeline-content h3 { font-size:clamp(1.5rem,2.4vw,2.2rem); }
+.resume .timeline-content h4 { font-size:13px; }
+.resume .timeline-content ul.achievements li { font-size:14px; }
+.resume .metadata small { font-size:10px; }
+.resume .metadata strong { font-size:14px; }
 .resume-head { display:grid; grid-template-columns:1fr auto; gap:30px; align-items:start; max-width:1100px; }
 .resume-title { font-family:var(--font-display); font-size:clamp(2rem,4vw,3.6rem); line-height:1.05; letter-spacing:-.05em; margin:0 0 16px; font-weight:700; }
 .resume-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
@@ -1082,7 +1090,6 @@ footer { display:flex; justify-content:space-between; align-items:center; paddin
 }
 @media print {
   .lang-switch { display:none !important; }
-  .resume::before { display:none !important; }
   .resume .resume-subhead::before { background:#000 !important; }
   .resume-badge { border-color:#999 !important; }
   .proof-strip { grid-template-columns:repeat(4,1fr); }

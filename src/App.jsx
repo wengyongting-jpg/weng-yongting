@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import { LanguageProvider } from "./i18n/LanguageContext.jsx";
 import Layout from "./components/Layout.jsx";
@@ -18,9 +18,7 @@ const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 function App() {
   return (
     <LanguageProvider>
-      {/* Hash routing keeps every deep link on GitHub Pages at HTTP 200.
-          Static /resume/ is a crawler-friendly summary of the same content. */}
-      <HashRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Suspense fallback={null}>
           <Routes>
             <Route element={<Layout />}>
@@ -35,7 +33,7 @@ function App() {
             </Route>
           </Routes>
         </Suspense>
-      </HashRouter>
+      </BrowserRouter>
     </LanguageProvider>
   );
 }

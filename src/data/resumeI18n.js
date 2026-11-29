@@ -27,6 +27,17 @@ export const resumeI18n = {
       skills: "SKILLS",
       life: "OUTSIDE THE WORK",
     },
+    headings: {
+      eyebrow: "07 / WORK EXPERIENCE",
+      titleA: "WORK",
+      titleB: "EXPERIENCE.",
+      experience: "EXPERIENCE",
+      projects: "SELECTED PROJECTS",
+      leadership: "LEADERSHIP",
+      education: "EDUCATION",
+      skills: "SKILLS",
+      studyDirections: "STUDY DIRECTIONS",
+    },
     projects: [
       {
         year: "2026",
@@ -169,6 +180,17 @@ export const resumeI18n = {
       education: "教育背景",
       skills: "技能",
       life: "工作之外",
+    },
+    headings: {
+      eyebrow: "07 / 工作经历",
+      titleA: "工作",
+      titleB: "经历。",
+      experience: "工作经历",
+      projects: "精选项目",
+      leadership: "领导经历",
+      education: "教育背景",
+      skills: "技能",
+      studyDirections: "研究方向",
     },
     projects: [
       {

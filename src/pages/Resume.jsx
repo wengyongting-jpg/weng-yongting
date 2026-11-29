@@ -1,56 +1,48 @@
 import { useLanguage } from "../i18n/useLanguage.js";
 import { resumeI18n } from "../data/resumeI18n.js";
-import { profile } from "../data/index.js";
 
 function Resume() {
   const { lang } = useLanguage();
   const c = resumeI18n[lang] ?? resumeI18n.en;
+  const h = c.headings;
 
   return (
     <section className="section-wrap resume">
-      <div className="resume-head">
-        <div className="resume-head-main">
-          <p className="eyebrow">{c.eyebrow}</p>
-          <h1 className="resume-title">{c.roleLine}</h1>
-          <p className="resume-chips">
-            {c.chips.map((chip) => <span key={chip}>{chip}</span>)}
-          </p>
-          <p className="resume-headline">{c.headline}</p>
-          <p className="resume-summary">{c.summary}</p>
-          <p className="resume-note">{c.note}</p>
-          <p className="resume-contact">
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-link">LINKEDIN <b>↗</b></a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-link">GITHUB <b>↗</b></a>
-            <a href={`mailto:${profile.email}`} className="text-link">EMAIL <b>↗</b></a>
-          </p>
-        </div>
-        <p className="resume-print-row">
-          <button className="button button-primary" type="button" onClick={() => window.print()}>{c.print} <b>↗</b></button>
-        </p>
+      <div className="section-heading">
+        <p className="eyebrow">{h.eyebrow}</p>
+        <h2>{h.titleA}<br /><span>{h.titleB}</span></h2>
       </div>
+      <p className="resume-print-row">
+        <button className="button button-primary" type="button" onClick={() => window.print()}>
+          {c.print} <b>↗</b>
+        </button>
+      </p>
 
-      <div className="proof-strip">
-        {c.proof.map((item, i) => (
-          <div className="proof-cell" key={`proof-${i}`}>
-            <strong className="proof-value">{item.value}</strong>
-            <span className="proof-label">{item.label}</span>
-            <small className="proof-note">{item.note}</small>
-          </div>
+      <h3 className="resume-subhead">{h.experience}</h3>
+      <div className="timeline">
+        {c.experiences.map((e, i) => (
+          <article className="timeline-item" key={`exp-${i}`}>
+            <div className="timeline-year">{e.year}</div>
+            <div className="timeline-content">
+              <p className="date-line">{e.date}</p>
+              <h3>{e.company}</h3>
+              <h4>{e.role}</h4>
+              <ul className="achievements">
+                {e.achievements.map((a, j) => <li key={j}>{a}</li>)}
+              </ul>
+            </div>
+          </article>
         ))}
       </div>
 
-      <h3 className="resume-subhead">{c.sections.work}</h3>
-      <div className="resume-list">
+      <h3 className="resume-subhead">{h.projects}</h3>
+      <div className="timeline">
         {c.projects.map((p, i) => (
-          <article className="resume-entry" key={`proj-${i}`}>
-            <div className="resume-entry-side">
-              <span className="resume-year">{p.year}</span>
-              <span className="resume-badge">{p.domain}</span>
-              <span className="resume-badge is-role">{p.role}</span>
-            </div>
-            <div className="resume-entry-main">
+          <article className="timeline-item" key={`proj-${i}`}>
+            <div className="timeline-year">{p.year}</div>
+            <div className="timeline-content">
               <p className="date-line">{p.meta}</p>
-              <h4>{p.name}</h4>
+              <h3>{p.name}</h3>
               <ul className="achievements">
                 {p.achievements.map((a, j) => <li key={j}>{a}</li>)}
               </ul>
@@ -68,41 +60,32 @@ function Resume() {
         ))}
       </div>
 
-      <h3 className="resume-subhead">{c.sections.experience}</h3>
-      <div className="resume-list">
-        {c.experiences.map((e, i) => (
-          <article className="resume-entry" key={`exp-${i}`}>
-            <div className="resume-entry-side"><span className="resume-year">{e.year}</span></div>
-            <div className="resume-entry-main">
-              <p className="date-line">{e.date}</p>
-              <h4>{e.company}</h4>
-              <p className="resume-role">{e.role}</p>
+      <h3 className="resume-subhead">{h.leadership}</h3>
+      <div className="timeline">
+        {c.leadership.map((l, i) => (
+          <article className="timeline-item" key={`lead-${i}`}>
+            <div className="timeline-year">{l.year}</div>
+            <div className="timeline-content">
+              <p className="date-line">{l.period}</p>
+              <h3>{l.org}</h3>
+              <h4>{l.role}</h4>
               <ul className="achievements">
-                {e.achievements.map((a, j) => <li key={j}>{a}</li>)}
+                {l.achievements.map((a, j) => <li key={j}>{a}</li>)}
               </ul>
             </div>
           </article>
         ))}
       </div>
 
-      <h3 className="resume-subhead">{c.sections.skills}</h3>
-      <div className="resume-skill-grid">
-        {c.skills.map((g) => (
-          <div className="resume-skill-group" key={g.label}>
-            <small>{g.label}</small>
-            <ul>{g.items.map((item) => <li key={item}>{item}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-
-      <h3 className="resume-subhead">{c.sections.education}</h3>
-      <div className="resume-metadata">
+      <h3 className="resume-subhead">{h.education}</h3>
+      <div className="metadata">
         <div>
-          <small>{c.education.institution}</small>
-          <strong>
-            {c.education.degree}
-            <em> · {c.education.directions.join(" · ")}</em>
-          </strong>
+          <small>{c.education.institution.toUpperCase()}</small>
+          <strong>{c.education.degree}</strong>
+        </div>
+        <div>
+          <small>{h.studyDirections}</small>
+          <strong>{c.education.directions.join(" · ")}</strong>
         </div>
         <div>
           <small>{c.education.undergradLabel}</small>
@@ -112,31 +95,15 @@ function Resume() {
         </div>
       </div>
 
-      <h3 className="resume-subhead">{c.sections.leadership}</h3>
-      <div className="resume-list">
-        {c.leadership.map((l, i) => (
-          <article className="resume-entry" key={`lead-${i}`}>
-            <div className="resume-entry-side"><span className="resume-year">{l.year}</span></div>
-            <div className="resume-entry-main">
-              <p className="date-line">{l.period}</p>
-              <h4>{l.org}</h4>
-              <p className="resume-role">{l.role}</p>
-              <ul className="achievements">
-                {l.achievements.map((a, j) => <li key={j}>{a}</li>)}
-              </ul>
-            </div>
-          </article>
+      <h3 className="resume-subhead">{h.skills}</h3>
+      <div className="metadata">
+        {c.skills.map((group) => (
+          <div key={group.label}>
+            <small>{group.label.toUpperCase()}</small>
+            <strong>{group.items.join(" · ")}</strong>
+          </div>
         ))}
       </div>
-
-      {c.life?.length > 0 && (
-        <>
-          <h3 className="resume-subhead">{c.sections.life}</h3>
-          <ul className="resume-life">
-            {c.life.map((line, i) => <li key={i}>{line}</li>)}
-          </ul>
-        </>
-      )}
     </section>
   );
 }
