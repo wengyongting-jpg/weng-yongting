@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { portfolioOS } from "../data/index.js";
+import { homeI18n } from "../data/homeI18n.js";
+import { useLanguage } from "../i18n/useLanguage.js";
 
 // "Explore the Portfolio OS" — an orientation layer on the homepage.
 //
@@ -8,21 +9,21 @@ import { portfolioOS } from "../data/index.js";
 // answers "where can I verify X?" within the first screen of the site.
 // Internal links only — nothing here fabricates a destination.
 function PortfolioOS() {
+  const { lang } = useLanguage();
+  const c = (homeI18n[lang] ?? homeI18n.en).os;
+
   return (
     <section className="section-wrap portfolio-os" aria-labelledby="os-heading">
       <div className="section-heading">
-        <p className="eyebrow">EXPLORE THE PORTFOLIO OS</p>
-        <h2 id="os-heading">FIVE<br /><span>ROOMS.</span></h2>
+        <p className="eyebrow">{c.eyebrow}</p>
+        <h2 id="os-heading">{c.titleA}<br /><span>{c.titleB}</span></h2>
       </div>
 
-      <p className="os-intro">
-        One practitioner, five lenses. Each room routes to real, verifiable work — pick the
-        one that matches what you came to check.
-      </p>
+      <p className="os-intro">{c.intro}</p>
 
       <ul className="os-grid">
-        {portfolioOS.map((room) => (
-          <li className="os-cell" key={room.key}>
+        {c.rooms.map((room) => (
+          <li className="os-cell" key={room.id}>
             <Link to={room.to} className="os-link">
               <span className="os-no">{room.id}</span>
               <h3 className="os-title">{room.title}</h3>
