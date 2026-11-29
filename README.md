@@ -43,6 +43,9 @@ Deploy to GitHub Pages with `npm run deploy` (the `predeploy` script builds with
 - three.js is a lazy chunk (~506 KB raw / 127 KB gzip) used only by the hero
   artwork, so it stays out of the first bundle.
 - Gallery images keep native lazy loading; the first screen is well under 2 MB.
+- Routes use hash navigation (`/#/resume`) so every deep link stays HTTP 200 on
+  GitHub Pages. `/resume/` is a static, crawlable summary with the same core
+  content, for scrapers that do not execute JavaScript.
 
 ## Structure
 

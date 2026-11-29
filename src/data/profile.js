@@ -54,6 +54,7 @@ export const profile = {
   // Verified contact links.
   linkedin: "https://www.linkedin.com/in/yongting-c",
   github: "https://github.com/wengyongting-jpg",
+  email: "wengyongting@gmail.com",
 };
 
 // "Portfolio OS" — the five directional entry points on the homepage.
