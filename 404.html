@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>Weng Yongting — Page moved</title>
+    <meta charset="utf-8">
+    <title>WENG YONGTING</title>
     <script type="text/javascript">
-      // GitHub Pages serves this file for unknown paths. Legacy path links
-      // (/work/..., /resume) are rewritten to the hash route so the SPA can
-      // render them. New links use /#/route directly and never hit this file.
-      (function (l) {
-        var base = l.pathname.split("/").slice(0, 2).join("/");
-        var route = l.pathname.split("/").slice(2).join("/");
-        l.replace(
-          l.origin + base + "/#/" + route +
-          (l.search || "") + (l.hash || "")
-        );
-      }(window.location));
+      // Single Page Apps for GitHub Pages (MIT)
+      // Redirects to index.html with the route encoded as a query string
+      // so index.html can restore the original URL for React Router.
+      var pathSegmentsToKeep = 1; // repo name: weng-yongting
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        (l.hash ? '~and~' + l.hash.slice(1).replace(/&/g, '~and~') : '')
+      );
     </script>
   </head>
-  <body style="background:#050507;color:#f5f5f5;font-family:Inter,system-ui,sans-serif;padding:48px">
-    <p>This page has moved. <a href="/weng-yongting/#/" style="color:#f0b429">Open the portfolio</a>.</p>
-    <p><a href="/weng-yongting/resume/" style="color:#f0b429">Static resume</a></p>
+  <body>
+    <p>Redirecting…</p>
   </body>
 </html>
