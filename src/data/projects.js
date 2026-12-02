@@ -243,6 +243,9 @@ export function getProject(slug) {
 }
 
 // 按分区取项目列表（Work 页 = projects；Campus 页 = campus）
+// 按年份从近到远排序
 export function getProjectsBySection(section) {
-  return projects.filter((p) => p.section === section);
+  return projects
+    .filter((p) => p.section === section)
+    .sort((a, b) => (b.year || "").localeCompare(a.year || ""));
 }

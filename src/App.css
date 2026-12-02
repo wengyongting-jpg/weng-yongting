@@ -13,6 +13,11 @@
 .availability { display:flex; align-items:center; gap:8px; font-size:9px; letter-spacing:.1em; color:var(--charcoal); white-space:nowrap; }
 .availability i { display:block; height:6px; width:6px; background:var(--accent); border-radius:50%; }
 .menu-toggle { display:none; }
+.lang-switch { display:flex; align-items:center; gap:6px; font-size:10px; letter-spacing:.12em; font-weight:600; }
+.lang-switch button { background:none; border:none; padding:2px 4px; cursor:pointer; color:var(--muted); font-size:inherit; font-weight:inherit; letter-spacing:inherit; transition:.2s; }
+.lang-switch button:hover { color:var(--ink); }
+.lang-switch button.is-active { color:var(--accent); }
+.lang-switch span { color:var(--muted); opacity:.5; }
 
 /* ===== Hero ===== */
 .hero { min-height:100svh; position:relative; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr); align-items:center; padding:124px clamp(20px,7vw,112px) 72px; border-bottom:1px solid var(--line); }
