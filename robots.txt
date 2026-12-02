@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wengyongting-jpg.github.io/weng-yongting/sitemap.xml
