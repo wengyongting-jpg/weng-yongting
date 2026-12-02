@@ -1815,6 +1815,12 @@ export const caseDetailProjects = [
         "Replace the archived Power BI .pbix with the SQL-layer exports bound directly in Power BI.",
       ],
     },
+    materials: {
+      heading: "Dashboard — rendered from SQL exports",
+      body:
+        "Four panels rendered by scripts/render_screenshots.py directly from the SQL view CSVs in exports/. Data through October 2026.",
+      slides: makeSlides("sia-mainline-bi-analysis", 4),
+    },
   },
 ];
 
