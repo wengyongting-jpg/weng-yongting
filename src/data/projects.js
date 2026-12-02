@@ -17,7 +17,7 @@ export const projects = [
     subtitle: "AI-Assisted Personalized Health Application",
     year: "2026",
     domain: "AI · Product",
-    tech: ["LLM API", "Prompt Engineering", "Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+    tech: ["Vite", "Vanilla JavaScript", "Deterministic Rule Engine", "Frontend Prototype"],
     url: "https://period-ai.vercel.app/",
     summary:
       "An AI-assisted personalized health application for women's daily physical and emotional health management — recording cycle, symptoms, mood, and medication, then providing personalized insights and conversational support with explicit safety boundaries.",
@@ -154,6 +154,24 @@ export const projects = [
     ],
     summary:
       "A team-built generative AI assistant that helps international students in Singapore evaluate rental listings — extracting facts from unstructured posts, checking risks against rental rules, matching preferences, and generating landlord clarification questions.",
+  },
+
+  {
+    slug: "sia-mainline-bi-analysis",
+    section: "projects",
+    number: "07",
+    name: "SIA Mainline BI",
+    subtitle: "Business Performance & Operational Efficiency Analysis",
+    year: "2026",
+    domain: "Finance · Data Analysis · SQL",
+    status: "Public Repository",
+    tech: ["SQLite", "SQL Metric Layer", "Python", "Power BI", "Star Schema", "Numerical Verification"],
+    url: "",
+    links: [
+      { label: "GITHUB REPOSITORY", url: "https://github.com/wengyongting-jpg/SIA-BI-Analysis" },
+    ],
+    summary:
+      "A reproducible business-performance analysis of Singapore Airlines mainline built entirely on public disclosures. A SQL metric layer over a star schema replaces ad-hoc Power BI measures; 45 numerical checks and 13 data-quality checks pass before any finding is reported. Headline: 1H FY2026/27 margin compressed from S$382m to S$96m as unit-cost growth (+15.6%) outran yield (+11.8%); the break-even load-factor buffer collapsed from 4.9pp to 1.0pp.",
   },
 
   // ===== 校园经历（/campus）：论文 + 商业竞赛 =====

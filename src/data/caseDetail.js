@@ -385,9 +385,9 @@ export const caseDetailProjects = [
     context: {
       heading: "Personalized health support sits in a grey zone between lifestyle and medical reasoning",
       body:
-        "Designed a hybrid AI architecture combining deterministic health calculations and rule-based scoring with LLM-based personalized communication, structured user and health data models, and Prompt/Context Injection strategies.",
-      role: "Designer · full product thinking path, AI architecture, safety boundaries",
-      stack: "LLM API · Prompt Engineering · Next.js · TypeScript · PostgreSQL · Drizzle ORM",
+        "Designed a deterministic prototype: keyword-based EN/ZH symptom extraction, a rule-driven urgent-symptom layer, and a user-confirmation step before any memory becomes persistent. The model is never the authority.",
+      role: "Designer · full product thinking path, deterministic extraction, safety boundaries",
+      stack: "Vite · Vanilla JavaScript · Deterministic Rule Engine · Frontend Prototype (mock data, no backend)",
     },
     problem: {
       heading: "A generic chatbot cannot be trusted with health-adjacent reasoning",
@@ -409,7 +409,7 @@ export const caseDetailProjects = [
         "Functional Reqs",
         "AI Architecture",
       ],
-      tags: ["LLM API", "Prompt Engineering", "Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+      tags: ["Vite", "Vanilla JavaScript", "Deterministic Rule Engine", "Frontend Prototype"],
     },
     competition: {
       heading: "Existing options leave the personal-context gap unaddressed",
@@ -1714,6 +1714,106 @@ export const caseDetailProjects = [
       heading: "Presentation slides (10)",
       body: "The group presentation deck for the Rental Copilot, shown as an image gallery.",
       slides: makeSlides("singapore-rental-intelligence-copilot", 10),
+    },
+  },
+
+  // =========================================================
+  // 07 — SIA Mainline BI Analysis (公开仓库 · 财务/数据策略证据)
+  // =========================================================
+  {
+    slug: "sia-mainline-bi-analysis",
+    number: "07",
+    title: "SIA Mainline BI Analysis",
+    titleEn: "Business Performance & Operational Efficiency Analysis",
+    shortName: "SIA BI",
+    eyebrow: ["FINANCE · DATA ANALYSIS", "PUBLIC REPOSITORY", "2026"],
+    subtitle:
+      "A reproducible business-performance analysis of Singapore Airlines mainline built entirely on public disclosures — a SQL metric layer over a star schema, with 45 numerical checks and 13 data-quality checks gating every finding.",
+    badges: [
+      { type: "role", text: "► Analyst · SQL metric layer" },
+      { type: "neutral", text: "Public repository" },
+      { type: "neutral", text: "45 / 45 numerical checks" },
+      { type: "neutral", text: "13 / 13 DQ checks" },
+    ],
+    links: [
+      { label: "GITHUB REPOSITORY", url: "https://github.com/wengyongting-jpg/SIA-BI-Analysis" },
+    ],
+    context: {
+      heading: "Can a strategy-grade finance analysis be built end-to-end from public disclosures?",
+      body:
+        "Built a reproducible BI layer for SIA mainline from 19 official monthly operating PDFs (Apr 2025 – Oct 2026) plus the half-year FY2026/27 results release. Replaced ad-hoc Power BI measures with a SQL metric layer over a star schema, so every KPI, regional split, and issue-priority score can be re-run from the source data. All findings are labelled Fact / Derived / Hypothesis; every number passed a 45-check verification script and a 13-check data-quality gate before being reported.",
+      role: "Analyst · data extraction, star-schema design, SQL metric layer, numerical verification, issue prioritisation",
+      stack: "SQLite · SQL (star schema, window functions, LN()) · Python · Power BI (legacy archive) · Numerical verification harness",
+    },
+    problem: {
+      heading: "Operational numbers are published, but the strategy story is locked inside Power BI files",
+      body: "",
+      bullets: [
+        "<b>Ad-hoc DAX measures</b> hidden inside a .pbix make audits and re-runs impossible.",
+        "<b>Missing months</b>: the prior analysis left May–Sep 2026 ASK un-extracted even though the official PDFs were already on disk.",
+        "<b>No evidence gate</b>: conclusions were reported without a numerical verification harness.",
+        "<b>Overlapping scopes</b>: SIA mainline, Scoot, and Group figures risked being mixed in the same workbook.",
+      ],
+    },
+    approach: {
+      heading: "Star schema → SQL metric layer → verification gate → prioritised findings",
+      body:
+        "Extracted 19 monthly PDFs into CSVs with a strict mainline-only filter (Scoot and Group sections ignored). Built a SQLite star schema (dim_date / dim_region / dim_metric / fact_ops_monthly) and defined every KPI as a view in SQL — period pivot, monthly KPI, regional load-factor, sensitivity and scenario, and data-quality. A 45-script numerical harness re-computes each published figure from the raw CSVs; a 13-check data-quality harness gates the build. Only after both pass are findings surfaced.",
+      steps: [
+        "Extract PDFs → CSV",
+        "Star-schema DB + SQL views",
+        "45 / 45 + 13 / 13 verification",
+        "Issue prioritisation (weighted score)",
+      ],
+      tags: ["SQLite", "SQL metric layer", "Star schema", "Numerical verification", "Data-quality gate", "Issue prioritisation"],
+    },
+    results: {
+      heading: "A margin story with a one-pp buffer — and reproducible evidence behind it",
+      body:
+        "The headline is a strategy-grade finding: 1H FY2026/27 saw unit-cost growth (+15.6%) outrun yield growth (+11.8%), compressing derived passenger margin from roughly S$382m to S$96m and collapsing the break-even load-factor buffer from 4.9pp to 1.0pp. Regional splits show South West Pacific and East Asia down every month (Apr–Oct), while West Asia & Africa rose every month. Every number is reproducible from the public data via the SQL views.",
+      metrics: [
+        { value: "45 / 45", label: "Numerical checks passed", note: "scripts/verify_data.py" },
+        { value: "13 / 13", label: "Data-quality checks passed", note: "sql/05_data_quality.sql" },
+        { value: "S$382m → S$96m", label: "Derived passenger margin", note: "1H FY25/26 → 1H FY26/27" },
+        { value: "4.9 → 1.0 pp", label: "Break-even safety gap", note: "BELF 81.8% → 84.6%" },
+      ],
+    },
+    decisionsHeading: "Why the metric layer is SQL, not Power BI",
+    decisions: [
+      {
+        question: "Keep measures in Power BI / DAX, or move them into SQL views?",
+        options: "A · Keep DAX in the .pbix — familiar, fast visuals. B · Define every measure as a SQL view over a star schema.",
+        chosen: "B — a metric the analyst cannot re-run is a metric nobody can audit.",
+        evidence: "DAX measures embedded in a binary .pbix cannot be diffed, versioned, or re-executed on new data.",
+        validation: "45-check numerical harness compares SQL output against published figures; 45/45 pass.",
+      },
+      {
+        question: "Report findings as they land, or gate behind a verification harness?",
+        options: "A · Report, then verify if challenged. B · No finding ships unless both the 45-check numerical harness and the 13-check DQ harness pass.",
+        chosen: "B — the cost of a wrong finance number is much higher than the cost of a slower release.",
+        evidence: "Two defects were caught in this pass: hard-coded years in monthly measures, and duplicated header rows in the sensitivity table.",
+        validation: "Both harnesses are part of the build pipeline; a failure blocks the dashboard export.",
+      },
+      {
+        question: "Let the model / analyst decide what matters, or rank issues on a transparent weighted score?",
+        options: "A · Narrative ranking by intuition. B · Weighted score over impact, controllability, data confidence, feasibility.",
+        chosen: "B — ranking by a fixed rubric is reproducible; narrative ranking is not.",
+        evidence: "P1 issues (unit-cost shock; capacity outpacing demand) both emerge from the same evidence chain.",
+        validation: "Issue A's score is explicitly queued for re-scoring once November data is out.",
+      },
+    ],
+    iteration: {
+      heading: "Next iteration, driven by November data",
+      now: [
+        "Re-score issue A (capacity vs demand) once November 2026 monthly figures land.",
+        "Investigate non-fuel unit-cost direction — current rounding (0.1 cent) hides the signal.",
+      ],
+      next: [
+        "Extend the star schema to include a regional revenue split (once disclosed).",
+      ],
+      later: [
+        "Replace the archived Power BI .pbix with the SQL-layer exports bound directly in Power BI.",
+      ],
     },
   },
 ];
