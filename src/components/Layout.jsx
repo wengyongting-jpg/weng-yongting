@@ -1,18 +1,25 @@
 import { useEffect, useState } from "react";
 import { Outlet, Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../data/index.js";
+import { useLanguage } from "../i18n/useLanguage.js";
 
 const NAV = [
-  { to: "/about", label: "ABOUT" },
-  { to: "/work", label: "PROJECTS" },
-  { to: "/campus", label: "CAMPUS EXPERIENCE" },
-  { to: "/resume", label: "WORK EXPERIENCE" },
+  { to: "/about", label: { en: "ABOUT", zh: "关于" } },
+  { to: "/work", label: { en: "PROJECTS", zh: "项目" } },
+  { to: "/campus", label: { en: "CAMPUS", zh: "校园" } },
+  { to: "/resume", label: { en: "RESUME", zh: "简历" } },
 ];
+
+const AVAILABILITY = {
+  en: "AVAILABLE FOR AI / DATA / FINANCE OPPORTUNITIES",
+  zh: "开放 AI / 数据 / 财务机会",
+};
 
 function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { lang, setLang } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,10 +49,15 @@ function Layout() {
         </button>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"}>
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to}>{n.label}</NavLink>
+            <NavLink key={n.to} to={n.to}>{n.label[lang]}</NavLink>
           ))}
         </nav>
-        <p className="availability"><i /> {profile.availability}</p>
+        <div className="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" className={lang === "en" ? "is-active" : ""} onClick={() => setLang("en")}>EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" className={lang === "zh" ? "is-active" : ""} onClick={() => setLang("zh")}>中</button>
+        </div>
+        <p className="availability"><i /> {AVAILABILITY[lang]}</p>
       </header>
 
       <main className="portfolio">
