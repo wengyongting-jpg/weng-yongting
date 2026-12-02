@@ -4,7 +4,10 @@ import { projects, research, leadership } from "../data/index.js";
 // Three cards: flagship project, research, leadership stat.
 // All content derived from verified profile data.
 function HighlightCards() {
-  const project = projects[0];
+  // SIA Mainline BI is the flagship evidence — pick it explicitly so the
+  // homepage leads with the finance-grade, publicly verifiable project.
+  const project =
+    projects.find((p) => p.slug === "sia-mainline-bi-analysis") || projects[0];
   const paper = research[0];
   const lead = leadership[0];
 
